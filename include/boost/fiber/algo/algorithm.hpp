@@ -55,8 +55,7 @@ public:
 
     friend void intrusive_ptr_release( algorithm * algo) noexcept {
         BOOST_ASSERT( nullptr != algo);
-        if ( 1 == algo->use_count_.fetch_sub( 1, std::memory_order_release) ) {
-            std::atomic_thread_fence( std::memory_order_acquire);
+        if ( 1 == algo->use_count_.fetch_sub( 1, std::memory_order_acq_rel) ) {
             delete algo;
         }
     }
@@ -79,8 +78,7 @@ public:
 
     inline void intrusive_ptr_release( algorithm * algo) noexcept {
         BOOST_ASSERT( nullptr != algo);
-        if ( 1 == algo->use_count_.fetch_sub( 1, std::memory_order_release) ) {
-            std::atomic_thread_fence( std::memory_order_acquire);
+        if ( 1 == algo->use_count_.fetch_sub( 1, std::memory_order_acq_rel) ) {
             delete algo;
         }
     }

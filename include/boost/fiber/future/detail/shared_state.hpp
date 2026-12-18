@@ -116,8 +116,7 @@ public:
 
     friend inline
     void intrusive_ptr_release( shared_state_base * p) noexcept {
-        if ( 1 == p->use_count_.fetch_sub( 1, std::memory_order_release) ) {
-            std::atomic_thread_fence( std::memory_order_acquire);
+        if ( 1 == p->use_count_.fetch_sub( 1, std::memory_order_acq_rel) ) {
             p->deallocate_future();
         }
     }
